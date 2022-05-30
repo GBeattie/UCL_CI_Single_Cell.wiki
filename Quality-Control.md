@@ -7,7 +7,6 @@ Several strategies can augment default QC:
 * The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, [i.e.](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
 
-
 #### QC Clustering
 
 * A good first step to assess the overall quality of a dataset is to perform an initial QC clustering on all cells without using any QC thresholds. 
@@ -32,7 +31,11 @@ Another useful marker of suspected low-quality cells is the abundantly-expressed
 #### Doublets
 
 * The very simplest way to remove doublet cells (or tiny clusters) is simply to look for unusual co-expression i.e. of B cell and myeloid markers (which can be derived from cluster DEGs).
-* Alternatively several dedicated tools have been developed, i.e. [scrublet](https://github.com/swolock/scrublet), [DoubletDetection](https://github.com/JonathanShor/DoubletDetection)
+* Alternatively several dedicated tools have been developed, i.e. [scrublet](https://github.com/swolock/scrublet), [DoubletDetection](https://github.com/JonathanShor/DoubletDetection).
+* Conceptually, many of these tools rely on some form of transcriptional similarity between different cell types, meaning it remains difficult to separate doublets of the same, or very similar, cell types i.e. two CD4+Tm cells, or a CD8+CTL and NK.
+> * T cell doublets can however be separated by TCR, if available
+* Some argue doublets are biological, as they capture cells physically interacting (following the logic of [PICseq](https://www.nature.com/articles/s41587-020-0442-2)). Perhaps some useful biology can be inferred by an over-representation of two cells types within a datasets doublet events.
+
 
 #### Ambient Expression
 
