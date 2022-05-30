@@ -11,14 +11,14 @@ The analysis steps discussed include:
 * [[Preprocessing|Preprocessing]]
 * [[Quality Control|Quality Control]]
 * [[Clustering|Clustering]]
-* [[Phenotyping (WIP)|Phenotyping]]
+* [[Phenotyping **(WIP)**|Phenotyping]]
 * [[Differential Expression|Differential Expression]]
 * [[Differential Abundance|Differential Abundance]]
-* Cell-cell Communication (WIP)
-* Single-cell Immune Receptors (TCR, BCR)
+* Cell-cell Communication **(WIP)**
+* Single-cell Immune Receptors (TCR, BCR) **(WIP)**
 
 There is also discussion of how to analyse specific cell types:
 * [[T cells|T cells]]
-* Myeloid cells
+* Myeloid cells **(WIP)**
 
 _Kane Foster (30-05-2022)_
