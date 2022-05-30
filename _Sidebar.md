@@ -1,11 +1,13 @@
 # Pages
+* [Home][home]
+
 
 Analysis Steps
-* [Home][home]
 * [Preprocessing][home]
 * [Quality Control][qc]
 * [Clustering][clus]
 * [Phenotyping][pheno]
+
 
 Specific Cell Types
 * [T cells][tcells]
