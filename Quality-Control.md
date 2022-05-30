@@ -55,3 +55,4 @@ Removing ambient RNA
 * An imperfect alternative to this intensive approach can be to remove ambient genes from HVGs prior to clustering. This can however work very well if only a small number of massively abundant genes (i.e. immunoglobulins) contribute to the ambient RNA profile.
 * If ambient RNA is detected and removed, it may be worth recording the gene profile of the extra-cellular RNA for a comparison with DEGs later in analysis (especially if only a subset of samples show the most striking ambient RNA profile).
 
+_Kane Foster (30-05-2022)_
