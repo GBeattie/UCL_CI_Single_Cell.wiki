@@ -4,13 +4,13 @@ This wiki sets out the major steps of scRNAseq (or similar single-cell -omics) a
 
 The analysis steps discussed include:
 * [[Preprocessing|Preprocessing]]
-* Quality Control
-* Clustering
-* Phenotyping
-* Differential gene expression
-* Differential abundance
-* Cell-cell communication analysis
-* Single-cell immune receptors (TCR, BCR)
+* [[Quality Control|Quality Control]]
+* [[Clustering|Clustering]]
+* [[Phenotyping|Phenotyping]]
+* Differential Expression
+* Differential Abundance
+* Cell-cell Communication
+* Single-cell Immune Receptors (TCR, BCR)
 
 There is also discussion of how to analyse specific cell types:
 * T cells
