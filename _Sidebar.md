@@ -1,13 +1,13 @@
 # Pages
 
-## Analysis Steps
+Analysis Steps
 * [Home][home]
 * [Preprocessing][home]
 * [Quality Control][qc]
 * [Clustering][clus]
 * [Phenotyping][pheno]
 
-## Specific Cell Types
+Specific Cell Types
 * [T cells][tcells]
 
 [home]: https://github.com/GBeattie/UCL_CI_Single_Cell/wiki
