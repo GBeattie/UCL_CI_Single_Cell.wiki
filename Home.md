@@ -11,6 +11,7 @@ Several other in-depth articles examining scRNAseq analysis:
 * [[Preprocessing|Preprocessing]]
 * [[Quality Control|Quality Control]]
 * [[Clustering|Clustering]]
+* Integration and Batch Correction **(WIP)**
 * [[Phenotyping|Phenotyping]] **(WIP)**
 * [[Differential Expression|Differential Expression]]
 * [[Differential Abundance|Differential Abundance]]
