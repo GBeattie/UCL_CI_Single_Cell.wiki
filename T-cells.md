@@ -4,6 +4,10 @@ _Kane Foster, Teerapon Sahwangarrom, Gordon Beattie (30-05-2022)_
 
 The objective of this Standard Operating Procedure (SOP) is to provide a clear outline of how to identify populations of T cells by single-cell RNA sequencing (scRNAseq). This is working on the assumption of not having accompanying CITEseq data, and possibly having TCR information. 
 
+##### Table of Contents  
+[1. Computationally isolating T cells](## 1. Computationally isolating T cells)  
+[Emphasis](#emphasis)  
+
 ## 1. Computationally isolating T cells  
 
 This can apply to a dataset of the whole tumour micro-environment (i.e. T cells alongside myeloid cells and B cells), or for removing contaminant non-T cells from a CD3+ flow-sorted dataset. 
