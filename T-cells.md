@@ -1,6 +1,6 @@
 ### Identifying T cell populations by single-cell RNA sequencing (scRNAseq) 
 
-_Kane Foster, Teerapon Sahwangarrom, Gordon Beattie (30-05-2022)_
+_Kane Foster, Teerapon Sahwangarrom, Gordon Beattie, James Reading (30-05-2022)_
 
 The objective of this Standard Operating Procedure (SOP) is to provide a clear outline of how to identify populations of T cells by single-cell RNA sequencing (scRNAseq). This is working on the assumption of not having accompanying CITEseq data, and possibly having TCR information. 
 
