@@ -1,13 +1,42 @@
 Clustering is broadly accepted as an effective way to combine single cells into groups that represent some shared biological process, be that a cell type or a transcriptomic state (i.e. cell cycle, or IFN-response). Default clustering pipelines are usually sufficient to separate broad cell types, but leave some open questions or potential room for improvement.
 
 
+### How Many Clusters? 
+* This is usually the first question asked by analysts or non-specialists alike when presented with scRNAseq clusters.
+* Ultimately there is no right answer. scRNAseq clustering can determine granular differences between cell types, but is limited by the number of cells available, the true underlying biological heterogeneity, and signal-to-noise ratio.
+* A more useful question might be "_how many clusters do I need?_", and instead select a level of heterogeneity to allow for the desired downstream analysis (i.e. DE or DA).
+* Biology can also guide selecting an appropriate number of clusters, i.e. by selecting sufficient clusters to separate CD4/CD8 T cells
 
-### How Many Clusters? iteraring. what are "real" clusters? 
+Permuting n clusters
+* Clustering with the leiden or louvain algorithms allows permuting a clustering resolution to derive more or less clusters
+* Less clusters can be useful to determine broad composition of a dataset. Manually subclustering (see below) a low number of clusters can be an alternative to clustering all cells
+* Conversely, merging smaller clusters into broader meta-clusters can also curtail excessive clustering if two clusters are composed of very similar cells
 
-ML metadata
-specific for sc: https://github.com/PaulingLiu/ROGUE
-discussed https://twitter.com/learningbioinfo/status/1454925607549251586?s=20
+Similar clusters
+* Over-clustering similar cells into multiple clusters can occur when permuting a high number of clusters.
+* A good way to see if clusters are transcriptionally cluster is to plot a marker gene heatmap (and see what genes or expression trends overlap between clusters) or to compute cluster pairwise transcriptional similarity. 
 
-* HVG input
+Machine Learning Clustering Metrics
+* The ML field has several metrics to assess the quality clustering, i.e. Silhouette score.
+* These are discussed [here](https://twitter.com/learningbioinfo/status/1454925607549251586?s=20)
+* These metrics may have some usefulness, but are not commonly used.
+* Some alternatives specific for scRNAseq have been developed, i.e. [ROGUE](https://github.com/PaulingLiu/ROGUE)
+
+The number of clusters can also have an impact on whether to adopt differential expression (DE) or differential abundance (DA) analysis (which in scRNASeq, are two sides of the same coin).
+* Assume in IFN+ conditions a subset of NK cells become activated. If you choose to under-cluster all NK cells to a single cluster, cluster-level DA will no show this change, whereas DE will. Conversely, if you over-cluster NK cells into two clusters (one of which is composed of the IFN-activated cells), then DE within these clusters will show very little whereas DA will highlight this IFN-activated cluster. 
+* Again, there is no real right answer here.
+
+#### Subclustering
+* As clustering requires calculating highly variable genes (HVGs) within a group of cells, it can be beneficial to re-calculate these genes within a specific cell type (versus all types) prior to clustering it.
+* i.e. T cell clusters derived from HVGs calculated on whole PBMC will be able to detect less nuanced differences between T cells versus HVGs re-calculated on just T cells.
+* Multiple rounds of subclustering cell types can provide a better insight into biological phenotypes in a a dataset versus a single round of clustering all cells at once.
+
+#### HVG Input
+
+
+
 * nhood side
 * UMAP != clusters
+
+
+_Kane Foster (30-05-2022)_
