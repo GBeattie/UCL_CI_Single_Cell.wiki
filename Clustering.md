@@ -34,8 +34,11 @@ The number of clusters can also have an impact on whether to adopt differential 
 #### HVG Input (feature selection)
 * Several highly expressed gene groups can contribute to HVGs used as input for dimensionality reduction, i.e. mitochondrial, ribosomal, or immunoglobulin genes.
 * While this can reflect true biology (i.e. naive T cells possess an over-abundance of [ribosomes](https://www.nature.com/articles/s41590-020-0714-5)), for the purposes of clustering on functional genes to a phenotype-level, these genes can sometimes be best ignored.
-* In some contexts, removing gene groups prior to clustering is imperative to biology. i.e. To clustering T cells by phenotyping versus clonotype, removing TCR genes (TRA/TRB/TRG/TRD) is required (see the [[T cell|T cells]] page for more info).
+* In some contexts, removing gene groups prior to clustering is imperative to biology. To clustering αβT cells by phenotype versus clonotype, removing select TCR genes (TRA/TRB/TRG) is required (see the [[T cell|T cells]] page for more info).
 
+#### Neighborhood Graph Calculation
+* Leiden and louvain clustering algorithms and UMAP visualisation require calculating a neighborhood graph of cells ([Seurat's `FindNeighbors`](https://satijalab.org/seurat/reference/findneighbors)] and [scanpy's `pp.neighbors`](https://scanpy.readthedocs.io/en/stable/generated/scanpy.pp.neighbors.html)).
+* Reducing the size of the neighbourhood (Seurat: `**k.param** k for the k-nearest neighbor algorithm`, scanpy: `** n_neighbors**: size of local neighborhood`) can produce a more local granular clustering/UMAP, whereas increasing the size of the neighbourhood produces a more global clustering/UMAP.
 
 * nhood size
 * UMAP != clusters
