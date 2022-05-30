@@ -16,4 +16,4 @@ There is also discussion of how to analyse specific cell types:
 * [[T cells|T cells]]
 * Myeloid cells
 
-Kane Foster (30-05-2022)
+_Kane Foster (30-05-2022)_
