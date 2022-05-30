@@ -6,8 +6,8 @@ The analysis steps discussed include:
 * [[Preprocessing|Preprocessing]]
 * [[Quality Control|Quality Control]]
 * [[Clustering|Clustering]]
-* [[Phenotyping|Phenotyping]]
-* Differential Expression
+* [[Phenotyping (WIP)|Phenotyping]]
+* [[Differential Expression|Differential Expression]]
 * Differential Abundance
 * Cell-cell Communication
 * Single-cell Immune Receptors (TCR, BCR)
