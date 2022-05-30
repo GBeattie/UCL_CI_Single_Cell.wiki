@@ -1,1 +1,34 @@
-***
+A 10x raw cell x gene object output by cellranger is not solely composed of high-quality cells which can be taken forward into clustering. It can also include **empty droplets**, low quality, **dead/dying stressed cells**, **doublet** events (multiple single-cells encapsulated in a single bead droplet), or other **undesirable cells** (i.e. red blood cells).
+
+Several strategies can augment default QC:
+
+#### Empty Droplets
+* The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, [i.e.](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
+
+#### Initial QC Clustering
+* A good first step to assess the overall quality of a dataset is to perform an initial QC clustering on all cells without using any QC thresholds. 
+* This will show the overall quality of the dataset (i.e. the proportion of stressed cells, which might inform on a single poorer-quality sample), and can guide QC threshold selection.
+* This approach would also allow removal of a cluster of low-quality cells versus relying on per-cell thresholds.
+
+#### QC Thresholds
+* The arbitrary QC thresholds provided in [scRNAseq tutorials](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html#qc-and-selecting-cells-for-further-analysis-1) are intended to remove stressed cells (identified via a high % mitochondrial expression), doublets (via very high counts or n genes), or residual non-cellular droplets (via minimum counts). 
+
+Implementing this approach has some caveats:
+* Stressed cells can reliably be removed by the **% mitochondrial expression (<10% for human, <5% for mice)**. 
+> * A large proportion of cells with % above the threshold is likely suggestive of overall low-quality data, with implications for analysis beyond this single QC step (i.e. dead cells lead to more ambient expression).
+> * It is possible to remove cells which may fall on the every edge of the treshhold (i.e. 9.8% mito) with an initial QC clustering  
+* Doublets can possess a similar-sized transcriptome to other cells, and instead are more reliably removed with dedicated doublet removal tool (see below)
+* A minimum count threshold will remove residual non-cellular droplets or cells like red blood cells. However it also possible rare populations with very small transcriptomes will be removed, so this should be used with caution. As an alternative, RBC can simply be removed by calculating the proportion of haemoglobin transcripts per cell.
+
+If a dataset possesses an abundance of stressed cells, a gene score derived from the marker genes of a cluster of stressed cells identified in an initial QC clustering can be used to remove these cells. This gene list should also be referred to during differential expression testing, as it may contribute in a sample-specific manner and could be misinterpreted as experiment condition-specific expression trends.
+
+Another useful marker of suspected low-quality cells is the abundantly-expressed [MALAT1](https://kb.10xgenomics.com/hc/en-us/articles/360004729092-Why-do-I-see-high-levels-of-Malat1-in-my-gene-expression-data-).
+
+#### Doublets
+* The very simplest way to remove doublet cells (or tiny clusters) is simply to look for unusual co-expression i.e. of B cell and myeloid markers (which can be derived from cluster DEGs).
+* Alternatively several dedicated tools have been developed, i.e. [scrublet](https://github.com/swolock/scrublet), [DoubletDetection](https://github.com/JonathanShor/DoubletDetection)
+
+#### Ambient Expression
+
+* Ambient expression, sample DEGs, non batch batch effect, SoupX
+* Doublets
