@@ -26,22 +26,30 @@ The number of clusters can also have an impact on whether to adopt differential 
 * Assume in IFN+ conditions a subset of NK cells become activated. If you choose to under-cluster all NK cells to a single cluster, cluster-level DA will no show this change, whereas DE will. Conversely, if you over-cluster NK cells into two clusters (one of which is composed of the IFN-activated cells), then DE within these clusters will show very little whereas DA will highlight this IFN-activated cluster. 
 * Again, there is no real right answer here.
 
-#### Subclustering
+
+### Subclustering
+
 * As clustering requires calculating highly variable genes (HVGs) within a group of cells, it can be beneficial to re-calculate these genes within a specific cell type (versus all types) prior to clustering it.
 * i.e. T cell clusters derived from HVGs calculated on whole PBMC will be able to detect less nuanced differences between T cells versus HVGs re-calculated on just T cells.
 * Multiple rounds of subclustering cell types can provide a better insight into biological phenotypes in a a dataset versus a single round of clustering all cells at once.
 
-#### HVG Input (feature selection)
+
+### HVG Input (feature selection)
 * Several highly expressed gene groups can contribute to HVGs used as input for dimensionality reduction, i.e. mitochondrial, ribosomal, or immunoglobulin genes.
 * While this can reflect true biology (i.e. naive T cells possess an over-abundance of [ribosomes](https://www.nature.com/articles/s41590-020-0714-5)), for the purposes of clustering on functional genes to a phenotype-level, these genes can sometimes be best ignored.
 * In some contexts, removing gene groups prior to clustering is imperative to biology. To clustering αβT cells by phenotype versus clonotype, removing select TCR genes (TRA/TRB/TRG) is required (see the [[T cell|T cells]] page for more info).
 
-#### Neighborhood Graph Calculation
-* Leiden and louvain clustering algorithms and UMAP visualisation require calculating a neighborhood graph of cells ([Seurat's `FindNeighbors`](https://satijalab.org/seurat/reference/findneighbors)] and [scanpy's `pp.neighbors`](https://scanpy.readthedocs.io/en/stable/generated/scanpy.pp.neighbors.html)).
-* Reducing the size of the neighbourhood (Seurat: `**k.param** k for the k-nearest neighbor algorithm`, scanpy: `** n_neighbors**: size of local neighborhood`) can produce a more local granular clustering/UMAP, whereas increasing the size of the neighbourhood produces a more global clustering/UMAP.
 
-* nhood size
-* UMAP != clusters
+### Neighborhood Graph Calculation
+* Leiden and louvain clustering algorithms and UMAP visualisation require calculating a neighborhood graph of cells (Seurat's [`FindNeighbors`](https://satijalab.org/seurat/reference/findneighbors)] and scanpy's [`pp.neighbors`](https://scanpy.readthedocs.io/en/stable/generated/scanpy.pp.neighbors.html)).
+* Reducing the size of the neighbourhood can produce a more local and granular clustering/UMAP, whereas increasing the size of the neighbourhood produces a more global clustering/UMAP.
+> * Seurat: `k.param: k for the k-nearest neighbor algorithm`
+> * scanpy: `n_neighbors: size of local neighborhood`
+* One caveat is more granular clustering can enhance subtle differences between samples due to minor batch effects (i.e. samples processed on different days or sharing a slight by distinct ambient RNA profile). The choice of enhancing biological resolution at the cost of increasing batch effect is  left to you.
 
+### UMAP is for visualisation, not clustering
+* UMAP or tSNE is strictly a way to visualise data.
+* Differences between cells and clusters is **always** better-quantified by clustering algorithms versus visualisations, and care must be taken not to over-interpret biological similarity from the UMAP alone.
+* Major differences between cell lineage or to visualise stressed cells are however fairly well captured in UMAP or tSNE space.
 
 _Kane Foster (30-05-2022)_
