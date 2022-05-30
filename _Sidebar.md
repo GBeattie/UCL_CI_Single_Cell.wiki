@@ -1,4 +1,4 @@
-# Menu
+# Pages
 
 * [Home][home]
 * [Preprocessing][home]
