@@ -3,7 +3,7 @@
 
 
 Analysis Steps
-* [Preprocessing][home]
+* [Preprocessing][pp]
 * [Quality Control][qc]
 * [Clustering][clus]
 * [Phenotyping][pheno]
