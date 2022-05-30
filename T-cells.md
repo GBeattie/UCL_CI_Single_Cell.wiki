@@ -1,14 +1,16 @@
-# Identifying T cell populations by single-cell RNA sequencing (scRNAseq) 
+### Identifying T cell populations by single-cell RNA sequencing (scRNAseq) 
 
 _Kane Foster, Teerapon Sahwangarrom, Gordon Beattie (30-05-2022)_
 
 The objective of this Standard Operating Procedure (SOP) is to provide a clear outline of how to identify populations of T cells by single-cell RNA sequencing (scRNAseq). This is working on the assumption of not having accompanying CITEseq data, and possibly having TCR information. 
 
 ##### Table of Contents  
-[1. Computationally isolating T cells](## 1. Computationally isolating T cells)  
-[Emphasis](#emphasis)  
+1. Computationally isolating T cells
+2. Computationally separating CD4 and CD8 cells 
+3. Identifying CD4 and CD8 subsets 
+4. Independent Confirmation: Query-Reference Prediction Tools 
 
-## 1. Computationally isolating T cells  
+#### 1. Computationally isolating T cells  
 
 This can apply to a dataset of the whole tumour micro-environment (i.e. T cells alongside myeloid cells and B cells), or for removing contaminant non-T cells from a CD3+ flow-sorted dataset. 
 
@@ -25,7 +27,7 @@ Issues:
 * These approaches can also capture doublets of T cells with other cell types, so care should be taken to try to not select cells with T cell features alongside I.e. myeloid genes. A TCR+ or CD3-expressing single cell located in or alongside a cluster of other cells is likely a doublet. 
 * For advice on removing undesirable T cell-like lymphocytes (I.e. MAITs, iNKTs, γδT), see below 
 
-## 2. Computationally separating CD4 and CD8 cells 
+#### 2. Computationally separating CD4 and CD8 cells 
 
 Separating the CD4 and CD8 lineage by scRNAseq is more difficult than by cytometry. When the transcriptome is sampled by relatively low-depth 10X scRNAseq, lineage-separating transcripts can be overpowered by more dominant transcriptional programs, such as the ribosome-enriched naïve state or the cytolytic program. 
 
@@ -52,7 +54,7 @@ Issues:
 > * Alternately, they could be retained as mixed CD4+CD8+ cluster, with the contribution of a specific lineage inferred via TCR sharing between this and other clusters. 
 > * The MAIT transcriptional state is very similar to that of CD4+Th17 or CD8+Tc17 cells.
 
-## 3. Identifying CD4 and CD8 subsets 
+#### 3. Identifying CD4 and CD8 subsets 
 
 The phenotype of a CD4 or CD8 subset as sampled by scRNAseq is essentially the transcriptional state of a cell. Connecting transcriptional state to known T cell biology while retaining information about what genes define a cluster of cells is difficult, and therefore there has been low consensus in the literature on this topic. 
 
@@ -74,7 +76,7 @@ Issues:
 * A phenotype gene list may not perfectly align with a datasets clustering, I.e. a T-RM signature may be partially enriched across multiple clusters. Clustering may be slightly tweaked to try to align (slightly increasing/decreasing clustering resolution), but one should always trust the clusters output by the data. It is possible to simply report multiple clusters partially enriched in a specific phenotype =
 * Marker gene testing results depend on the component of the entire dataset. I.e. In a dataset with no late dysfunctional CD8+ T cells, an earlier subset of pre-dysfunctional CD8s would appear relatively more exhausted versus other naïve or memory subsets but can quantitatively lack features of later exhaustion. This should also be considered when deriving phenotype gene lists 
 
-## 4. Independent Confirmation: Query-Reference Prediction Tools 
+#### 4. Independent Confirmation: Query-Reference Prediction Tools 
 
 Involves using computational approaches acquiring a predicted cell type label for your data. The most simple tools simply take data and a list of marker genes, whereas most complicated projection approaches map your data (query) to an annotated atlas of cell types (the reference) . 
 
