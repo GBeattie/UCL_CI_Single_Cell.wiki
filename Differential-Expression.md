@@ -1,5 +1,4 @@
-### DE Ethos
-
+### The Pseudobulk DE Ethos
 The majority of these Differential Expression (DE) discussions points come from [Squair et al. (2021)](https://doi.org/10.1038/s41467-021-25960-2), which broadly argue:
 * Performing DE between all cell per-group using **Wilcox** or **t-test** commits the statistical error of pseodureplication (ignoring true biological replicates) and biases DE results towards more high-expressed genes.
 * Poisson or negative binomial generalised **linear mixed models** can model sample at a per-cell level, but scale poorly to large numbers of cells and are excessively computationally demanding.
