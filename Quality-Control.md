@@ -3,14 +3,17 @@ A 10x raw cell x gene object output by cellranger is not solely composed of high
 Several strategies can augment default QC:
 
 #### Empty Droplets
+
 * The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, [i.e.](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
 #### Initial QC Clustering
+
 * A good first step to assess the overall quality of a dataset is to perform an initial QC clustering on all cells without using any QC thresholds. 
 * This will show the overall quality of the dataset (i.e. the proportion of stressed cells, which might inform on a single poorer-quality sample), and can guide QC threshold selection.
 * This approach would also allow removal of a cluster of low-quality cells versus relying on per-cell thresholds.
 
 #### QC Thresholds
+
 * The arbitrary QC thresholds provided in [scRNAseq tutorials](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html#qc-and-selecting-cells-for-further-analysis-1) are intended to remove stressed cells (identified via a high % mitochondrial expression), doublets (via very high counts or n genes), or residual non-cellular droplets (via minimum counts). 
 
 Implementing this approach has some caveats:
@@ -25,6 +28,7 @@ If a dataset possesses an abundance of stressed cells, a gene score derived from
 Another useful marker of suspected low-quality cells is the abundantly-expressed [MALAT1](https://kb.10xgenomics.com/hc/en-us/articles/360004729092-Why-do-I-see-high-levels-of-Malat1-in-my-gene-expression-data-).
 
 #### Doublets
+
 * The very simplest way to remove doublet cells (or tiny clusters) is simply to look for unusual co-expression i.e. of B cell and myeloid markers (which can be derived from cluster DEGs).
 * Alternatively several dedicated tools have been developed, i.e. [scrublet](https://github.com/swolock/scrublet), [DoubletDetection](https://github.com/JonathanShor/DoubletDetection)
 
