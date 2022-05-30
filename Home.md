@@ -8,8 +8,8 @@ The analysis steps discussed include:
 * [[Clustering|Clustering]]
 * [[Phenotyping (WIP)|Phenotyping]]
 * [[Differential Expression|Differential Expression]]
-* Differential Abundance
-* Cell-cell Communication
+* [[Differential Abundance|Differential Abundance]]
+* Cell-cell Communication (WIP)
 * Single-cell Immune Receptors (TCR, BCR)
 
 There is also discussion of how to analyse specific cell types:
