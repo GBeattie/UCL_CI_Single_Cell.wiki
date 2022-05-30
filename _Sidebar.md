@@ -6,7 +6,7 @@ Analysis Steps
 * [Preprocessing][pp]
 * [Quality Control][qc]
 * [Clustering][clus]
-* [Phenotyping][pheno]
+* [Phenotyping (WIP)][pheno]
 
 
 Specific Cell Types
