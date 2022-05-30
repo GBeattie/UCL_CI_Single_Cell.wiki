@@ -6,7 +6,9 @@ Several strategies can augment default QC:
 
 * The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, [i.e.](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
-#### Initial QC Clustering
+
+
+#### QC Clustering
 
 * A good first step to assess the overall quality of a dataset is to perform an initial QC clustering on all cells without using any QC thresholds. 
 * This will show the overall quality of the dataset (i.e. the proportion of stressed cells, which might inform on a single poorer-quality sample), and can guide QC threshold selection.
