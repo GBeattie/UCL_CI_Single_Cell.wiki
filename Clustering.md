@@ -1,9 +1,9 @@
-Clustering is broadly accepted as an effective way to combine single cells into groups that represent some shared biological process, be that a cell type or a transcriptomic state (i.e. cell cycle, or IFN-response). Default clustering pipelines are usually sufficient to separate broad cell types, but leave some open questions or potential room for improvement.
+Clustering is broadly accepted as an effective way to combine single cells into groups that represent some shared biological process, be that a cell type or alternatively a transcriptomic state (i.e. cell cycle, or IFN-response). Default clustering pipelines are usually sufficient to separate broad cell types, but leave some open questions or potential room for improvement.
 
 
 ### How Many Clusters? 
 * This is usually the first question asked by analysts or non-specialists alike when presented with scRNAseq clusters.
-* Ultimately there is no right answer. scRNAseq clustering can determine granular differences between cell types, but is limited by the number of cells available, the true underlying biological heterogeneity, and signal-to-noise ratio.
+* Ultimately there is no right answer. scRNAseq clustering can determine highly granular differences between cell types, but is limited by the number of cells available, the true underlying biological heterogeneity, and the signal-to-noise ratio.
 * A more useful question might be "_how many clusters do I need?_", and instead select a level of heterogeneity to allow for the desired downstream analysis (i.e. DE or DA).
 * Biology can also guide selecting an appropriate number of clusters, i.e. by selecting sufficient clusters to separate CD4/CD8 T cells
 
