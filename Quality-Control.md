@@ -38,8 +38,8 @@ Another useful marker of suspected low-quality cells is the abundantly-expressed
 > * T cell doublets can however be separated by TCR, if available
 * Some argue doublets are biological, as they capture cells physically interacting (following the logic of [PICseq](https://www.nature.com/articles/s41587-020-0442-2)). Perhaps some useful biology can be inferred by an over-representation of two cells types within a datasets doublet events.
 
-
-### Ambient Expression
+###
+### Ambient Expression
 * Droplet scRNAseq analyses assume  all acquired RNAs are endogenous to cells. 
 * However, cell-free RNAs contained within the input solution are also captured and sequenced. 
 * Sequencing of cell-free RNA constitutes a background contamination that confounds the biological interpretation.
