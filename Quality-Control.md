@@ -1,12 +1,12 @@
 ### QC Overview
 
-A 10x raw cell x gene object output by cellranger is not solely composed of high-quality cells which can be taken forward into clustering. It can also include **empty droplets**, low quality, **dead/dying stressed cells**, **doublet** events (multiple single-cells encapsulated in a single bead droplet), or other **undesirable cells** (i.e. red blood cells).
+A 10x raw cell x gene object output by cellranger is not solely composed of high-quality cells which can be taken forward into clustering. It can also include **empty droplets**, low quality, **dead/dying stressed cells**, **doublet** events (multiple single-cells encapsulated in a single bead droplet), or other **undesirable cells** (i.e. red blood cells, whose minimalist transcriptome is fairly uninformative).
 
 Several strategies can augment default QC:
 
 ### Empty Droplets
 
-* The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, [i.e.](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
+* The cellranger `filtered_feature_bc_matrix` output is filtered to remove empty droplets. However, some analysts prefer to undertake this step themselves with other tools, i.e. [DropletUtils](https://bioconductor.org/packages/release/bioc/html/DropletUtils.html).
 
 
 ### QC Clustering
