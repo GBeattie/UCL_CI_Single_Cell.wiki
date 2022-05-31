@@ -13,7 +13,7 @@ Several strategies can augment default QC:
 
 * A good first step to assess the overall quality of a dataset is to perform an initial QC clustering on all cells without using any QC thresholds. 
 * This will show the overall quality of the dataset (i.e. the proportion of stressed cells, which might inform on a single poorer-quality sample), and can guide QC threshold selection.
-* This approach would also allow removal of a cluster of low-quality cells versus relying on per-cell thresholds.
+* This approach would also allow removal of a _cluster_ of low-quality cells versus relying on per-cell thresholds.
 
 ### QC Thresholds
 
