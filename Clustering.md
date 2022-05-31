@@ -23,7 +23,7 @@ Machine Learning Clustering Metrics
 * Some alternatives specific for scRNAseq have been developed, i.e. [ROGUE](https://github.com/PaulingLiu/ROGUE)
 
 The number of clusters can also have an impact on whether to adopt differential expression (DE) or differential abundance (DA) analysis (which in scRNASeq, are two sides of the same coin).
-* Assume in IFN+ conditions a subset of NK cells become activated. If you choose to under-cluster all NK cells to a single cluster, cluster-level DA will no show this change, whereas DE will. Conversely, if you over-cluster NK cells into two clusters (one of which is composed of the IFN-activated cells), then DE within these clusters will show very little whereas DA will highlight this IFN-activated cluster. 
+* Assume in IFN+ conditions a subset of NK cells become activated. If you choose to under-cluster all NK cells to a single cluster, cluster-level DA will no show this change, whereas DE will (as IFN-stimulated genes will be more highly expressed in the IFN condition). Conversely, if you over-cluster NK cells into two clusters (one of which is composed of the IFN-activated cells, the other not), then DE _within_ these clusters will show very little whereas, DA will highlight this IFN-activated cluster in the IFN condition. 
 * Again, there is no real right answer here.
 
 
