@@ -7,7 +7,7 @@ Several other in-depth articles examining scRNAseq analysis:
 * [NBI Sweden Tutorials](https://github.com/NBISweden/workshop-scRNAseq) (R and Python)
 * [Babraham Institute Bioinformatics Tutorials](https://www.bioinformatics.babraham.ac.uk/training.html)
 
-### The analysis steps discussed include:
+### Analysis Steps
 * [[Preprocessing|Preprocessing]]
 * [[Quality Control|Quality Control]]
 * [[Clustering|Clustering]]
@@ -18,7 +18,7 @@ Several other in-depth articles examining scRNAseq analysis:
 * Cell-cell Communication **(WIP)**
 * Single-cell Immune Receptors (TCR, BCR) **(WIP)**
 
-### There is also some discussion of how to analyse specific cell types:
+### Cell Type-specific Analysis
 * [[T cells|T cells]]
 * Myeloid cells **(WIP)**
 * [[Tumour cells|Tumour-cells]] **(WIP)**
