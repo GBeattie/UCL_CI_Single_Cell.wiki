@@ -21,6 +21,6 @@ Several other in-depth articles examining scRNAseq analysis:
 ### There is also some discussion of how to analyse specific cell types:
 * [[T cells|T cells]]
 * Myeloid cells **(WIP)**
-* Tumour cells **(WIP)**
+* [[Tumour cells|Tumour-cells]] **(WIP)**
 
 _Kane Foster (30-05-2022)_
