@@ -9,6 +9,7 @@ The objective of this Standard Operating Procedure (SOP) is to provide a clear o
 2. Computationally separating CD4 and CD8 cells 
 3. Identifying CD4 and CD8 subsets 
 4. Independent Confirmation: Query-Reference Prediction Tools 
+* scRNAseq studies of tumour-reactive T cells
 
 #### 1. Computationally isolating T cells  
 
