@@ -19,8 +19,7 @@ Several other in-depth articles examining scRNAseq analysis:
 * Single-cell Immune Receptors (TCR, BCR) **(WIP)**
 
 ### Cell Type-specific Analysis
-Markup : * [[T cells|T cells]]
-              * Nested bullet
+* [[T cells|T cells]]
 * Myeloid cells **(WIP)**
 * [[Tumour cells|Tumour-cells]] **(WIP)**
 
