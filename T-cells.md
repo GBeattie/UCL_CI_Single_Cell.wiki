@@ -9,7 +9,7 @@ The objective of this Standard Operating Procedure (SOP) is to provide a clear o
 2. Computationally separating CD4 and CD8 cells 
 3. Identifying CD4 and CD8 subsets 
 4. Independent Confirmation: Query-Reference Prediction Tools 
-* scRNAseq studies of tumour-reactive T cells
+* (Extra) scRNAseq studies of tumour-reactive T cells
 
 #### 1. Computationally isolating T cells  
 
@@ -91,4 +91,17 @@ Strategies
 Issues: 
 * The predicted label is only as good as the original phenotyping and labels of the reference. Azimuth allows you to view or download the Reference for yourself for inspection.
 * If possible, project to a dataset for which you have lots of faith in the labeling (I.e. a CITEseq dataset), using the same criteria as was used to select publications to use as a source for phenotype gene lists. 
-* However, you should not use the same dataset you used for phenotyping as for Projection as this is not independent.  
+* However, you should not use the same dataset you used for phenotyping as for Projection as this is not independent. 
+
+#### scRNAseq studies of tumour-reactive T cells
+
+Studies which utilised scRNAseq to assign a single-cell phenotype to tumour-reactive T cell clones, identified through various experimental assays
+
+* [Caushi Nat 2021 (lung)](https://doi.org/10.1038/s41586-021-03752-4)
+* [Oliveira Nat 2021 (mel, CD8)](https://doi.org/10.1038/s41586-021-03704-y)
+* [Oliveira Nat 2022 (mel, CD4)](https://doi.org/10.1038/s41586-022-04682-5)
+* [Luoma Cell 2022 (HNSCC)](https://doi.org/10.1016/j.cell.2022.06.018)
+* [Eberhardt Nat 2021(HPV)](https://doi.org/10.1038/s41586-021-03862-z)
+* [Lowery Science 2022 (Mets)](https://doi.org/10.1126/science.abl5447)
+* [Veatch Cancer Cell 2022 (mel)](https://doi.org/10.1016/j.ccell.2022.03.006)
+* [Zheng Cancer Cell 2022 (GI)](https://doi.org/10.1016/j.ccell.2022.03.005)
