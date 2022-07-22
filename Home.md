@@ -1,6 +1,6 @@
 Welcome to the UCL_CI_Single_Cell wiki!
 
-This wiki sets out the major steps of scRNAseq (or similar single-cell -omics) analysis. This is intended to be a way to enhance the conventional scRNAseq workflow described out in the [Seurat](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) or [scanpy](https://scanpy-tutorials.readthedocs.io/en/latest/pbmc3k.html) tutorials, and as discussed in [Luecken and Theis (2019)](https://www.embopress.org/doi/full/10.15252/msb.20188746). This is only meant to be read as a rough guideline, providing tips and suggesting articles to help expand or enhance custom analysis pipelines.
+This wiki expolores the major steps of scRNAseq (or similar single-cell -omics) analyses. This is intended to be a way to enhance the conventional scRNAseq workflow described out in the [Seurat](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html) or [scanpy](https://scanpy-tutorials.readthedocs.io/en/latest/pbmc3k.html) tutorials, as discussed in [Luecken and Theis (2019)](https://www.embopress.org/doi/full/10.15252/msb.20188746). This is only meant to be read as a rough guideline, providing tips and suggesting articles to help expand or enhance custom analysis pipelines.
 
 Several other in-depth articles examining scRNAseq analysis:
 * [Bioconductor OSCA](http://bioconductor.org/books/3.15/OSCA.basic/) (R)
