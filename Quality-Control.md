@@ -20,10 +20,8 @@ Several strategies can augment default QC:
 * The arbitrary QC thresholds provided in [scRNAseq tutorials](https://satijalab.org/seurat/articles/pbmc3k_tutorial.html#qc-and-selecting-cells-for-further-analysis-1) are intended to remove stressed cells (identified via a high % mitochondrial expression), doublets (via very high counts or n genes), or residual non-cellular droplets (via minimum counts). 
 
 Implementing this approach has some caveats:
-* Stressed cells can reliably be removed by the **% mitochondrial expression (<10% for human, <5% for mice)**. 
-> * A large proportion of cells with % above the threshold is likely suggestive of overall low-quality data, with implications for analysis beyond this single QC step (i.e. dead cells lead to more ambient expression).
-> * It is possible to remove cells which may fall on the every edge of the treshhold (i.e. 9.8% mito) with an initial QC clustering  
-* Doublets can possess a similar-sized transcriptome to other cells, and instead are more reliably removed with dedicated doublet removal tool (see below)
+* While stressed cells can reliably be removed by the **% mitochondrial expression (<10% for human, <5% for mice)**, a large proportion of cells with % above the threshold is likely suggestive of overall low-quality data, with implications for analysis beyond this single QC step (i.e. dead cells lead to more ambient expression). Instead of relying on a static threshold, which may fail to remove cells on the edge of the threshold (i.e. 9.8% mito), an initial QC clustering can remove entires clusters high MT cells.
+* Doublets can possess a similar-sized transcriptome to singletons, and instead are more reliably removed with dedicated doublet removal tools (see below). Additionally, some cells biologically have much largest transcriptomes (i.e. some tumour cells), and may be erroneously removed with a maximum count threshold.
 * A minimum count threshold will remove residual non-cellular droplets or cells like red blood cells. However it also possible rare populations with very small transcriptomes will be removed, so this should be used with caution. As an alternative, RBC can simply be removed by calculating the proportion of haemoglobin transcripts per cell.
 
 If a dataset possesses an abundance of stressed cells, a gene score derived from the marker genes of a cluster of stressed cells identified in an initial QC clustering can be used to remove these cells. This gene list should also be referred to during differential expression testing, as it may contribute in a sample-specific manner and could be misinterpreted as experiment condition-specific expression trends.
@@ -35,8 +33,8 @@ Another useful marker of suspected low-quality cells is the abundantly-expressed
 * The very simplest way to remove doublet cells (or tiny clusters) is simply to look for unusual co-expression i.e. of B cell and myeloid markers (which can be derived from cluster DEGs).
 * Alternatively several dedicated tools have been developed, i.e. [scrublet](https://github.com/swolock/scrublet), [DoubletDetection](https://github.com/JonathanShor/DoubletDetection).
 * Conceptually, many of these tools rely on some form of transcriptional similarity between different cell types, meaning it remains difficult to separate doublets of the same, or very similar, cell types i.e. two CD4+Tm cells, or a CD8+CTL and NK.
-> * T cell doublets can however be separated by TCR, if available
-* Some argue doublets are biological, as they capture cells physically interacting (following the logic of [PICseq](https://www.nature.com/articles/s41587-020-0442-2)). Perhaps some useful biology can be inferred by an over-representation of two cells types within a datasets doublet events.
+* T or B cell doublets can be identified by the presence of a TCR or BCR in non-T/B clusters.
+* Some argue doublets are biological, as they capture cells physically interacting (following the logic of [PICseq](https://www.nature.com/articles/s41587-020-0442-2)). Perhaps some useful biology can be inferred by an over-representation of two cells types within a dataset's doublet events.
 
 ###
 ### Ambient Expression
