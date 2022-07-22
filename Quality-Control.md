@@ -38,19 +38,22 @@ Another useful marker of suspected low-quality cells is the abundantly-expressed
 
 ###
 ### Ambient Expression
-* Droplet scRNAseq analyses assume  all acquired RNAs are endogenous to cells. 
+* Droplet-based scRNAseq analyses assume  all acquired RNAs are endogenous to cells. 
 * However, cell-free RNAs contained within the input solution are also captured and sequenced. 
-* Sequencing of cell-free RNA constitutes a background contamination that confounds the biological interpretation.
-* Irritatingly, ambient RNA can sometimes go undetected until final downstream analysis like differential expression. Therefore, it is worth assessing the likelihood of ambient expression in a dataset early in analysis
+* Sequencing of cell-free RNA constitutes a background contamination that confounds biological interpretation.
+* Irritatingly, ambient RNA can sometimes go undetected until final downstream analysis like differential expression. Therefore, it is worth assessing the likelihood of ambient expression in a dataset early in analysis.
+
+Ambient RNA and biology
+* Condition-specific ambient RNA can give a false impression of condition-specific differential expression.
+* For instance, imagine tissue is sequenced from a collection of healthy or cancer patients. The populations are identical across the two cohorts, except the cancer patients possess scRNAseq of tumour cells. If we assume the tumours are metabolically activate, then across cancer samples there could be tumour-derived metabolic gene ambient RNA. If the analyst then performs differential expression between NK cells in the healthy and cancer cohorts, superficially the condition-specific ambient RNA may give the impression of greater metabolic activating and cancer patient NK cells.
 
 Checking for ambient RNA
 * Some tools i.e. [SoupX](https://github.com/constantAmateur/SoupX) are designed to specifically detect batch effect.
-* If a dataset has been sequenced together and should possess no batch effect, but still shows some low-level sample-specific clustering, may indicate a sample with a sufficient ambient expression profile to impact clustering.
 * The presence of ambient RNA can also be determined by performing marker expression testing between individual samples instead of  clusters within a single cluster of transcriptionally similar cells.
 
 Removing ambient RNA
 * Dedicated tools like SoupX are also the best bet to remove ambient expression, although in most cases they require raw cell x gene matrices and need performing at the earliest stages of analysis.
-* An imperfect alternative to this intensive approach can be to remove ambient genes from HVGs prior to clustering. This can however work very well if only a small number of massively abundant genes (i.e. immunoglobulins) contribute to the ambient RNA profile.
-* If ambient RNA is detected and removed, it may be worth recording the gene profile of the extra-cellular RNA for a comparison with DEGs later in analysis (especially if only a subset of samples show the most striking ambient RNA profile).
+* An imperfect alternative to this intensive approach can be to remove ambient genes from HVGs prior to clustering. This can work very well if only a small number of massively abundant genes (i.e. immunoglobulins) contribute to the ambient RNA profile.
+* If ambient RNA is detected and removed, it may be worth recording the gene profile of the extra-cellular RNA for a comparison with DEGs later in analysis (especially if only a subset of samples show the a striking ambient RNA profile).
 
-_Kane Foster (30-05-2022)_
+_Kane Foster (22-07-2022)_
