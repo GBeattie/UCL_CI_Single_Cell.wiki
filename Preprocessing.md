@@ -7,4 +7,4 @@ An alternatives for sequence alignment is the [kallistobus pipeline](https://www
 The choice of reference transcriptome to align transcripts to is also relevant. One recent (May 2022) [article](https://www.biorxiv.org/content/10.1101/2022.04.26.489449v1.article-info) stated to provide a scRNA-seq optimised transcriptomic reference. The issues claimed to be addressed were 1) reads mapping immediately 3’ to known gene boundaries due to poor 3’ UTR annotation; (2) intronic reads stemming from unannotated exons or pre-mRNA; (3) discarded reads due to gene overlaps. 
 
 
-_Kane Foster (30-05-2022)_
+_Kane Foster (22-07-2022)_
